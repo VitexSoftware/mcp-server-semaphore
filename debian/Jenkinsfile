@@ -5,11 +5,10 @@
 String[] distributions = [
     'debian:bookworm',
     'debian:trixie',
-    // 'debian:forky', // Disabled: Forky is still unstable/research-only.
-    //                 // The full Debian package ecosystem is not yet available for Forky.
-    //                 // Re-enable once the stack builds cleanly for Forky.
+    'debian:forky',
 //    'ubuntu:jammy',
-    'ubuntu:noble'
+    'ubuntu:noble',
+    'ubuntu:resolute',
 ]
 
 String vendor = 'vitexsoftware'
@@ -28,6 +27,7 @@ properties([
 node {
     ansiColor('xterm') {
         stage('SCM Checkout') {
+            sh 'sudo chown -R jenkins:jenkins . 2>/dev/null || true'
             checkout scm
             // Checked out once here; every parallel branch below unstashes
             // this instead of hitting GitHub again, so a wide build matrix
